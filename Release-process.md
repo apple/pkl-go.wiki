@@ -11,14 +11,3 @@
    ```
    git push --follow-tags
    ```
-
-## Post release (after CI build completes)
-1. Bump minor version in:
-   * `docs/antora.yml`
-   * `VERSION.txt`
-2. Add a new section to release notes
-3. Commit and push to upstream:
-   ```
-   git commit -m "Start next dev iteration"
-   git push
-   ```
