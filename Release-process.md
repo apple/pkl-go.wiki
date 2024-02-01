@@ -7,7 +7,7 @@
    git commit -m "Prepare <version> release"
    git tag -a v<VERSION> -m "Release version <VERSION>"
    ```
-6. Push to upstream
+5. Push to upstream
    ```
    git push --follow-tags
    ```
