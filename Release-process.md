@@ -9,5 +9,13 @@
    ```
 5. Push to upstream
    ```
-   git push --follow-tags
+   git push origin refs/tags/vx.x.x
    ```
+6. Wait for CI build to complete
+7. Create or merge into release branch
+    - If new minor version:
+       - `git checkout -b release/x.x`
+       - push to origin
+    - If patch release:
+       - `git checkout release/x.x`
+       - `git merge --ff-only main`
