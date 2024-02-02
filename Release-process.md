@@ -19,3 +19,4 @@
     - If patch release:
        - `git checkout release/x.x`
        - `git merge --ff-only main`
+       - push to origin
