@@ -1,24 +1,40 @@
-## Pre-release
-1. Add release notes to `docs/modules/ROOT/pages/CHANGELOG.adoc`, submit PR and merge.
+## Minor version releases
 
-## Release
-1. Change version in `docs/antora.yml`
-1. Change version in `VERSION.txt`
+1. Add release notes to `docs/modules/ROOT/pages/CHANGELOG.adoc`, submit PR and merge into main.
 1. Commit and create a tag. Make sure the tag has a "v" prefix.
    ```
-   git commit -m "Prepare <version> release"
    git tag -a v<VERSION> -m "Release version <VERSION>"
    ```
 1. Push to upstream
    ```
-   git push origin refs/tags/vx.x.x
+   git push upstream refs/tags/vx.x.x
    ```
 1. Wait for CI build to complete
-1. Create or merge into release branch
-    - If new minor version:
-       - `git checkout -b release/x.x`
-       - push to origin
-    - If patch release:
-       - `git checkout release/x.x`
-       - `git merge --ff-only main`
-       - push to origin
+1. Create a release branch
+    * `git checkout -b release/x.x`
+    * `git push upstream release/x.x`
+1. Prepare PR to start next dev iteration
+    * docs/antora.yml: change version (no `v` prefix)
+    * VERSION.txt: change version (no `v` prefix)
+    * Commit `Start next dev iteration`, submit PR and merge after approval
+
+## Patch version release
+
+1. Pre-conditions: all commits are cherry-picked from `main` branch, committed, and CI is green.
+1. From branch `release/x.x`: prepare release notes to CHANGELOG.adoc, submit PR to release/x.x branch and merge
+1. Commit and create a tag. Make sure the tag has a "v" prefix.
+   ```
+   git tag -a v<VERSION> -m "Release version <VERSION>"
+   ```
+1. Push to upstream
+   ```
+   git push upstream refs/tags/vx.x.x
+   ```
+1. Wait for CI build to complete
+1. Cherry-pick release notes
+    1. Create branch and cherry pick
+        ```
+        git checkout cherry-pick-release-notes main
+        git cherry-pick $(git rev-parse release/x.x)
+        ```
+    2. Submit PR to main branch and merge
