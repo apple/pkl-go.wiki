@@ -1,6 +1,12 @@
 ## Minor version releases
 
 1. Add release notes to `docs/modules/ROOT/pages/CHANGELOG.adoc`, submit PR and merge into main.
+1. Switch to main and update branch
+    * `git checkout main`
+    * `git pull upstream main`
+1. Create a release branch
+    * `git checkout -b release/x.x`
+    * `git push upstream release/x.x`
 1. Commit and create a tag. Make sure the tag has a "v" prefix.
    ```
    git tag -a v<VERSION> -m "Release version <VERSION>"
@@ -10,9 +16,6 @@
    git push upstream refs/tags/vx.x.x
    ```
 1. Wait for CI build to complete
-1. Create a release branch
-    * `git checkout -b release/x.x`
-    * `git push upstream release/x.x`
 1. Prepare PR to start next dev iteration
     * docs/antora.yml: change version (no `v` prefix)
     * VERSION.txt: change version (no `v` prefix)
