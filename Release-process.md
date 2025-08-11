@@ -37,7 +37,7 @@
 1. Cherry-pick release notes
     1. Create branch and cherry pick
         ```
-        git checkout cherry-pick-release-notes main
+        git checkout -b cherry-pick-release-notes main
         git cherry-pick $(git rev-parse release/x.x)
         ```
     2. Submit PR to main branch and merge
