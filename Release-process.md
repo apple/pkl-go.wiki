@@ -24,7 +24,10 @@
 ## Patch version release
 
 1. Pre-conditions: all commits are cherry-picked from `main` branch, committed, and CI is green.
-1. From branch `release/x.x`: prepare release notes to CHANGELOG.adoc, submit PR to release/x.x branch and merge
+1. From branch `release/x.x`: submit a PR
+    * In a separate commit, update docs/antora.yml and VERSION.txt (both with no `v` prefix)
+    * In one commit, update CHANGELOG.adoc
+    * Submit PR to release/x.x branch and rebase merge
 1. Commit and create a tag. Make sure the tag has a "v" prefix.
    ```
    git tag -a v<VERSION> -m "Release version <VERSION>"
