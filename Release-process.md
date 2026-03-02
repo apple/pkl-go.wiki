@@ -7,13 +7,14 @@
 1. Create a release branch
     * `git checkout -b release/x.x`
     * `git push upstream release/x.x`
-1. Commit and create a tag. Make sure the tag has a "v" prefix.
+1. Commit and create a tag. Make sure the first tag has a "v" prefix.
    ```
    git tag -a v<VERSION> -m "Release version <VERSION>"
+   git tag -a pkl.golang@<VERSION> -m "Release of <VERSION> Pkl package"
    ```
 1. Push to upstream
    ```
-   git push upstream refs/tags/vx.x.x
+   git push upstream refs/tags/vx.x.x refs/tags/pkl.golang@x.x.x
    ```
 1. Wait for CI build to complete
 1. Prepare PR to start next dev iteration
@@ -31,10 +32,11 @@
 1. Commit and create a tag. Make sure the tag has a "v" prefix.
    ```
    git tag -a v<VERSION> -m "Release version <VERSION>"
+   git tag -a pkl.golang@<VERSION> -m "Release of <VERSION> Pkl package"
    ```
 1. Push to upstream
    ```
-   git push upstream refs/tags/vx.x.x
+   git push upstream refs/tags/vx.x.x refs/tags/pkl.golang@x.x.x
    ```
 1. Wait for CI build to complete
 1. Cherry-pick release notes
